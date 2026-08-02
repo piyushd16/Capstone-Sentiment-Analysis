@@ -1,12 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Sentiment Analysis</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SentimentScope Analyzer</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     </head>
     <body>
-        <form method="POST">
-            <textarea name="user_text" rows="5"></textarea>
-            <input type="submit" value="Analyze Text">
-        </form>
+        <main class="app-shell">
+            <section class="panel">
+                <h1>SentimentScope Analyzer</h1>
+                <p class="subtitle">Measure customer tone with VADER and a custom Keras-inspired model.</p>
+                <form method="POST">
+                    <label for="user_text">Enter review or feedback</label>
+                    <textarea id="user_text" name="user_text" rows="6" placeholder="Type a sentence to analyze..."></textarea>
+                    <button type="submit">Analyze Text</button>
+                </form>
+
+                {% if sentiment %}
+                <div class="results">
+                    <h2>Analysis Results</h2>
+                    <p><strong>Positive:</strong> {{ sentiment['positive'] }}%</p>
+                    <p><strong>Negative:</strong> {{ sentiment['negative'] }}%</p>
+                    <p><strong>Neutral:</strong> {{ sentiment['neutral'] }}%</p>
+                    <p><strong>Compound:</strong> {{ sentiment['compound'] }}%</p>
+                    <p><strong>Custom model positive:</strong> {{ sentiment['custom model positive'] }}</p>
+                </div>
+                {% endif %}
+            </section>
+        </main>
     </body>
 </html>

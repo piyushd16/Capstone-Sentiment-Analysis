@@ -51,3 +51,16 @@ def test_index_post_negative_sentiment(client):
     response = client.post('/', data={'user_text': 'I hate python'})
     assert response.status_code == 200
     assert b"Negative:" in response.data
+
+
+def test_sentiment_analysis_falls_back_when_model_loading_fails(monkeypatch):
+    import app as app_module
+
+    monkeypatch.setattr(app_module, "tokenizer", None)
+    monkeypatch.setattr(app_module, "model", None)
+    monkeypatch.setattr(app_module, "load_tokenizer", lambda: (_ for _ in ()).throw(RuntimeError("model unavailable")))
+    monkeypatch.setattr(app_module, "load_keras_model", lambda: (_ for _ in ()).throw(RuntimeError("model unavailable")))
+
+    result = app_module.sentiment_analysis("I love python")
+
+    assert isinstance(result, float)
